@@ -1,0 +1,968 @@
+<!-- store.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCRATCH - Store</title>
+    <style>
+        :root {
+            --gold: #FFD700;
+            --red: #FF4500;
+            --yellow: #FFD700;
+            --blue: #00CED1;
+            --black: #0a0a0a;
+            --green: #32CD32;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--black) 0%, #1a1a1a 100%);
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .header {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--gold), var(--red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .wallet-display {
+            background: linear-gradient(45deg, var(--gold), var(--red));
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #ccc;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+        
+        .container {
+            padding: 20px;
+        }
+        
+        .featured-banner {
+            background: linear-gradient(135deg, var(--gold), var(--red));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .banner-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .banner-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            max-width: 500px;
+        }
+        
+        .banner-badge {
+            background: var(--black);
+            color: var(--gold);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .banner-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .banner-btn {
+            background: var(--black);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .banner-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: translateY(-2px);
+        }
+        
+        .banner-pattern {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 8rem;
+            opacity: 0.2;
+        }
+        
+        .section-title {
+            color: var(--gold);
+            margin: 30px 0 20px;
+            font-size: 1.5rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-card.featured {
+            border: 2px solid var(--gold);
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--gold), var(--red));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .product-description {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .product-period {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .product-features li {
+            margin-bottom: 10px;
+            color: #ccc;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .product-features li:before {
+            content: '✓';
+            color: var(--green);
+            position: absolute;
+            left: 0;
+        }
+        
+        .buy-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--blue), var(--green));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 206, 209, 0.2);
+        }
+        
+        .buy-btn.featured {
+            background: linear-gradient(45deg, var(--gold), var(--red));
+        }
+        
+        .coin-packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .coin-package {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .coin-package:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        .coin-package.featured {
+            border: 2px solid var(--gold);
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .coin-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .coin-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .coin-price {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .coin-bonus {
+            color: var(--green);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .value-badge {
+            background: rgba(50, 205, 50, 0.2);
+            color: var(--green);
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        
+        .skills-test {
+            background: rgba(0, 206, 209, 0.1);
+            border: 1px solid rgba(0, 206, 209, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .test-title {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .test-price {
+            background: linear-gradient(45deg, var(--blue), var(--green));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        
+        .test-description {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .test-skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .skill-name {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .skill-price {
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        .ad-space {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .ad-title {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .ad-description {
+            color: #ccc;
+            margin-bottom: 25px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .ad-cta {
+            background: linear-gradient(45deg, var(--gold), var(--red));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .success-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            text-align: center;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .modal-message {
+            color: #ccc;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(45deg, var(--blue), var(--green));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item.active {
+            color: var(--gold);
+        }
+        
+        .nav-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-label {
+            font-size: 0.8rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888;
+        }
+        
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">STORE</div>
+        <div class="wallet-display">
+            <span>🪙</span>
+            <span>5,240 coins</span>
+        </div>
+    </div>
+    
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('subscriptions')">Subscriptions</button>
+        <button class="tab" onclick="switchTab('coins')">Coins</button>
+        <button class="tab" onclick="switchTab('skills')">Skill Tests</button>
+        <button class="tab" onclick="switchTab('boosts')">Boosts</button>
+    </div>
+    
+    <div class="container">
+        <div class="featured-banner">
+            <div class="banner-pattern">🛒</div>
+            <div class="banner-content">
+                <div class="banner-badge">🔥 LIMITED OFFER</div>
+                <h1 class="banner-title">Pro Gold 4K Annual Plan</h1>
+                <p class="banner-subtitle">Get 2 months FREE when you subscribe annually. Unlimited uploads, 4K streaming, priority placement, and more!</p>
+                <div class="banner-actions">
+                    <button class="banner-btn" onclick="buyProduct('gold_annual')">Get 14 Months - ₦50,000</button>
+                    <button class="banner-btn" style="background: transparent; border: 2px solid white;" onclick="switchTab('subscriptions')">View All Plans</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Subscriptions Tab -->
+        <div id="subscriptionsTab" class="tab-content">
+            <h2 class="section-title">Choose Your Plan</h2>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">👑</div>
+                    <h3 class="product-title">Pro Gold 4K</h3>
+                    <p class="product-description">Perfect for serious artists who want maximum exposure and premium features.</p>
+                    <div class="product-price">₦5,000</div>
+                    <div class="product-period">per month</div>
+                    
+                    <ul class="product-features">
+                        <li>Unlimited 4K uploads</li>
+                        <li>Priority feed placement</li>
+                        <li>Advanced analytics</li>
+                        <li>Verified gold badge</li>
+                        <li>Ad-free experience</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                    
+                    <button class="buy-btn" onclick="buyProduct('gold_monthly')">
+                        Subscribe Monthly
+                    </button>
+                </div>
+                
+                <div class="product-card featured">
+                    <div class="product-badge">BEST VALUE</div>
+                    <div class="product-icon">⭐</div>
+                    <h3 class="product-title">Pro Gold 4K Annual</h3>
+                    <p class="product-description">Save 17% with annual billing. All Gold features plus exclusive annual perks.</p>
+                    <div class="product-price">₦50,000</div>
+                    <div class="product-period">per year (save ₦10,000)</div>
+                    
+                    <ul class="product-features">
+                        <li><strong>Everything in Monthly Plan</strong></li>
+                        <li>2 months FREE</li>
+                        <li>Annual creator summit access</li>
+                        <li>Priority withdrawal processing</li>
+                        <li>Free skill verification test</li>
+                        <li>Exclusive annual badge</li>
+                    </ul>
+                    
+                    <button class="buy-btn featured" onclick="buyProduct('gold_annual')">
+                        Subscribe Annually
+                    </button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">🎵</div>
+                    <h3 class="product-title">Basic Creator</h3>
+                    <p class="product-description">For creators starting out who want more than the free plan.</p>
+                    <div class="product-price">₦2,500</div>
+                    <div class="product-period">per month</div>
+                    
+                    <ul class="product-features">
+                        <li>Up to 10 uploads/month</li>
+                        <li>HD quality (1080p)</li>
+                        <li>Basic analytics</li>
+                        <li>Creator badge</li>
+                        <li>Reduced ads</li>
+                        <li>Standard support</li>
+                    </ul>
+                    
+                    <button class="buy-btn" onclick="buyProduct('basic_monthly')">
+                        Subscribe Monthly
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Coins Tab -->
+        <div id="coinsTab" class="tab-content" style="display: none;">
+            <h2 class="section-title">Buy Scratch Coins</h2>
+            <p style="color: #ccc; margin-bottom: 30px; max-width: 600px;">Coins can be used to watch premium movies, tip artists, boost tasks, and more. 100 coins = ₦100</p>
+            
+            <div class="coin-packages">
+                <div class="coin-package">
+                    <div class="coin-icon">🪙</div>
+                    <div class="coin-amount">500</div>
+                    <div class="coin-price">₦500</div>
+                    <div class="coin-bonus">Standard Value</div>
+                    <button class="buy-btn" onclick="buyCoins(500)">Buy Now</button>
+                </div>
+                
+                <div class="coin-package featured">
+                    <div class="product-badge">POPULAR</div>
+                    <div class="coin-icon">🪙</div>
+                    <div class="coin-amount">1,200</div>
+                    <div class="coin-price">₦1,000</div>
+                    <div class="coin-bonus">+200 bonus coins!</div>
+                    <div class="value-badge">Save 17%</div>
+                    <button class="buy-btn featured" onclick="buyCoins(1200)">Buy Now</button>
+                </div>
+                
+                <div class="coin-package">
+                    <div class="coin-icon">🪙</div>
+                    <div class="coin-amount">2,500</div>
+                    <div class="coin-price">₦2,000</div>
+                    <div class="coin-bonus">+500 bonus coins!</div>
+                    <div class="value-badge">Save 20%</div>
+                    <button class="buy-btn" onclick="buyCoins(2500)">Buy Now</button>
+                </div>
+                
+                <div class="coin-package">
+                    <div class="coin-icon">🪙</div>
+                    <div class="coin-amount">6,000</div>
+                    <div class="coin-price">₦5,000</div>
+                    <div class="coin-bonus">+1,000 bonus coins!</div>
+                    <div class="value-badge">Save 17%</div>
+                    <button class="buy-btn" onclick="buyCoins(6000)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Skills Tests Tab -->
+        <div id="skillsTab" class="tab-content" style="display: none;">
+            <div class="skills-test">
+                <div class="test-header">
+                    <h2 class="test-title">Skill Verification Tests</h2>
+                    <div class="test-price">₦1,000 each</div>
+                </div>
+                <p class="test-description">Pass our skill tests to earn a "Verified Expert" badge on your profile. This badge increases your chances of getting hired by 3x and allows you to charge premium rates.</p>
+                
+                <div class="test-skills">
+                    <div class="skill-card" onclick="startSkillTest('design')">
+                        <div class="skill-icon">🎨</div>
+                        <div class="skill-name">Graphic Design</div>
+                        <div class="skill-price">₦1,000</div>
+                    </div>
+                    
+                    <div class="skill-card" onclick="startSkillTest('writing')">
+                        <div class="skill-icon">✍️</div>
+                        <div class="skill-name">Content Writing</div>
+                        <div class="skill-price">₦1,000</div>
+                    </div>
+                    
+                    <div class="skill-card" onclick="startSkillTest('development')">
+                        <div class="skill-icon">💻</div>
+                        <div class="skill-name">Web Development</div>
+                        <div class="skill-price">₦1,000</div>
+                    </div>
+                    
+                    <div class="skill-card" onclick="startSkillTest('video')">
+                        <div class="skill-icon">🎬</div>
+                        <div class="skill-name">Video Editing</div>
+                        <div class="skill-price">₦1,000</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <h3 class="section-title">Why Get Verified?</h3>
+                <div style="background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 25px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div>
+                            <div style="color: var(--gold); font-size: 1.2rem; margin-bottom: 10px;">🏆 Trust & Credibility</div>
+                            <div style="color: #ccc;">Clients trust verified experts 3x more than unverified freelancers.</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--gold); font-size: 1.2rem; margin-bottom: 10px;">💰 Higher Earnings</div>
+                            <div style="color: #ccc;">Verified experts earn 40% more on average per project.</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--gold); font-size: 1.2rem; margin-bottom: 10px;">🎯 Priority Placement</div>
+                            <div style="color: #ccc;">Your profile appears first in search results and recommendations.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Boosts Tab -->
+        <div id="boostsTab" class="tab-content" style="display: none;">
+            <h2 class="section-title">Boost Your Content & Tasks</h2>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🚀</div>
+                    <h3 class="product-title">Task Boost</h3>
+                    <p class="product-description">Get your task featured at the top of the marketplace for 7 days. Receive 5x more applications.</p>
+                    <div class="product-price">₦2,000</div>
+                    <div class="product-period">per boost</div>
+                    
+                    <ul class="product-features">
+                        <li>7-day featured placement</li>
+                        <li>Priority badge on task</li>
+                        <li>Email notifications to matching freelancers</li>
+                        <li>Guaranteed applications in 24 hours</li>
+                        <li>Analytics dashboard</li>
+                    </ul>
+                    
+                    <button class="buy-btn" onclick="buyBoost('task')">
+                        Buy Task Boost
+                    </button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">📈</div>
+                    <h3 class="product-title">Content Boost</h3>
+                    <p class="product-description">Push your music/video to 1,000 targeted viewers. Increase streams and engagement.</p>
+                    <div class="product-price">₦1,000</div>
+                    <div class="product-period">per 1,000 views</div>
+                    
+                    <ul class="product-features">
+                        <li>Targeted audience reach</li>
+                        <li>Guaranteed 1,000 views</li>
+                        <li>Increased stream revenue</li>
+                        <li>Higher engagement rates</li>
+                        <li>Performance analytics</li>
+                    </ul>
+                    
+                    <button class="buy-btn" onclick="buyBoost('content')">
+                        Buy Content Boost
+                    </button>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">🎯</div>
+                    <h3 class="product-title">Profile Promotion</h3>
+                    <p class="product-description">Get featured in our "Featured Creators" section for a week. Gain more followers.</p>
+                    <div class="product-price">₦3,000</div>
+                    <div class="product-period">per week</div>
+                    
+                    <ul class="product-features">
+                        <li>Homepage featured placement</li>
+                        <li>Email newsletter feature</li>
+                        <li>Social media promotion</li>
+                        <li>Increased follower growth</li>
+                        <li>Dedicated support agent</li>
+                    </ul>
+                    
+                    <button class="buy-btn" onclick="buyBoost('profile')">
+                        Buy Profile Promotion
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ad-space">
+            <h3 class="ad-title">🚀 Want to Reach Our Audience?</h3>
+            <p class="ad-description">Advertise your business to 50,000+ active Nigerian creators and freelancers. Get started with as little as ₦5,000.</p>
+            <button class="ad-cta" onclick="showAdvertiseModal()">Advertise with Us</button>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSuccessModal()">×</button>
+            <div class="success-icon" id="successIcon">✅</div>
+            <h2 class="modal-title" id="successTitle">Purchase Successful!</h2>
+            <p class="modal-message" id="successMessage">Your purchase has been completed successfully.</p>
+            <button class="modal-btn" onclick="closeSuccessModal()">Continue Shopping</button>
+        </div>
+    </div>
+    
+    <div class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Home</div>
+        </a>
+        <a href="feed.html" class="nav-item">
+            <div class="nav-icon">🎥</div>
+            <div class="nav-label">Feed</div>
+        </a>
+        <a href="tasks.html" class="nav-item">
+            <div class="nav-icon">💼</div>
+            <div class="nav-label">Tasks</div>
+        </a>
+        <a href="store.html" class="nav-item active">
+            <div class="nav-icon">🛒</div>
+            <div class="nav-label">Store</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon">👤</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+    
+    <script>
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show selected tab content
+            const tabs = ['subscriptions', 'coins', 'skills', 'boosts'];
+            tabs.forEach(tabName => {
+                document.getElementById(tabName + 'Tab').style.display = tabName === tab ? 'block' : 'none';
+            });
+        }
+        
+        function buyProduct(product) {
+            let title, message, icon;
+            
+            switch(product) {
+                case 'gold_monthly':
+                    title = 'Pro Gold 4K Monthly';
+                    message = 'Your Pro Gold 4K monthly subscription has been activated! You now have access to all premium features.';
+                    icon = '👑';
+                    break;
+                case 'gold_annual':
+                    title = 'Pro Gold 4K Annual';
+                    message = 'Your Pro Gold 4K annual subscription is now active! You saved ₦10,000 and get 14 months of premium access.';
+                    icon = '⭐';
+                    break;
+                case 'basic_monthly':
+                    title = 'Basic Creator';
+                    message = 'Basic Creator plan activated! You can now upload up to 10 items per month in HD quality.';
+                    icon = '🎵';
+                    break;
+            }
+            
+            document.getElementById('successTitle').textContent = title;
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successIcon').textContent = icon;
+            document.getElementById('successModal').classList.add('active');
+        }
+        
+        function buyCoins(amount) {
+            let price, title;
+            
+            switch(amount) {
+                case 500: price = 500; title = '500 Coins'; break;
+                case 1200: price = 1000; title = '1,200 Coins'; break;
+                case 2500: price = 2000; title = '2,500 Coins'; break;
+                case 6000: price = 5000; title = '6,000 Coins'; break;
+            }
+            
+            document.getElementById('successTitle').textContent = `${title} Purchased!`;
+            document.getElementById('successMessage').textContent = `You've successfully purchased ${amount.toLocaleString()} Scratch coins for ₦${price.toLocaleString()}. They've been added to your wallet.`;
+            document.getElementById('successIcon').textContent = '🪙';
+            document.getElementById('successModal').classList.add('active');
+        }
+        
+        function startSkillTest(skill) {
+            if (confirm('This skill test costs ₦1,000. Proceed to payment?')) {
+                alert('Redirecting to skill test platform...');
+                // In real implementation: redirect to test platform
+            }
+        }
+        
+        function buyBoost(type) {
+            let title, message;
+            
+            switch(type) {
+                case 'task':
+                    title = 'Task Boost Purchased';
+                    message = 'Your task will now be featured at the top of the marketplace for 7 days!';
+                    break;
+                case 'content':
+                    title = 'Content Boost Purchased';
+                    message = 'Your content will be pushed to 1,000 targeted viewers. Expect increased engagement!';
+                    break;
+                case 'profile':
+                    title = 'Profile Promotion Activated';
+                    message = 'Your profile will be featured in our "Featured Creators" section for one week!';
+                    break;
+            }
+            
+            document.getElementById('successTitle').textContent = title;
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successIcon').textContent = '🚀';
+            document.getElementById('successModal').classList.add('active');
+        }
+        
+        function showAdvertiseModal() {
+            alert('For advertising inquiries, please contact ads@scratchcinetask.com or call 0800-SCRATCH');
+        }
+        
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

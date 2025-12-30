@@ -1,0 +1,921 @@
+<!-- wallet.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCRATCH - Wallet</title>
+    <style>
+        :root {
+            --gold: #FFD700;
+            --red: #FF4500;
+            --yellow: #FFD700;
+            --blue: #00CED1;
+            --black: #0a0a0a;
+            --green: #32CD32;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--black) 0%, #1a1a1a 100%);
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .header {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--gold), var(--red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .container {
+            padding: 20px;
+        }
+        
+        .balance-card {
+            background: linear-gradient(135deg, var(--gold), var(--red));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+        
+        .balance-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        .balance-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .balance-sub {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .coins-balance {
+            background: linear-gradient(135deg, var(--blue), var(--green));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .coins-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .coins-icon {
+            font-size: 2.5rem;
+        }
+        
+        .coins-amount {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .convert-btn {
+            background: white;
+            color: var(--black);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .action-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 25px 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+        
+        .action-icon {
+            font-size: 2rem;
+        }
+        
+        .action-label {
+            font-weight: 600;
+        }
+        
+        .deposit-btn {
+            background: linear-gradient(45deg, var(--green), var(--blue));
+            border: none;
+        }
+        
+        .withdraw-btn {
+            background: linear-gradient(45deg, var(--gold), var(--red));
+            border: none;
+        }
+        
+        .section-title {
+            color: var(--gold);
+            margin: 30px 0 20px;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .see-all {
+            color: var(--blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .transactions-list {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .transaction-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .income .transaction-icon {
+            background: rgba(50, 205, 50, 0.2);
+            color: var(--green);
+        }
+        
+        .expense .transaction-icon {
+            background: rgba(255, 69, 0, 0.2);
+            color: var(--red);
+        }
+        
+        .transaction-details h4 {
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .transaction-details p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .transaction-amount {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .income .transaction-amount {
+            color: var(--green);
+        }
+        
+        .expense .transaction-amount {
+            color: var(--red);
+        }
+        
+        .withdrawal-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .withdrawal-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-title {
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
+        }
+        
+        .bank-select {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .bank-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .bank-option:hover {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .bank-option.active {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.2);
+        }
+        
+        .bank-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .bank-name {
+            font-size: 0.9rem;
+            color: white;
+        }
+        
+        .withdrawal-summary {
+            background: rgba(0, 206, 209, 0.1);
+            border: 1px solid rgba(0, 206, 209, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .summary-label {
+            color: #ccc;
+        }
+        
+        .summary-value {
+            color: white;
+            font-weight: 600;
+        }
+        
+        .total {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--gold), var(--red));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+        
+        .deposit-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .deposit-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .deposit-option:hover {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .deposit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .deposit-name {
+            color: white;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .deposit-desc {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .coin-packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .coin-package {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .coin-package:hover {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .coin-package.active {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.2);
+        }
+        
+        .coin-amount {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .coin-price {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .coin-bonus {
+            color: var(--green);
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item.active {
+            color: var(--gold);
+        }
+        
+        .nav-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-label {
+            font-size: 0.8rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888;
+        }
+        
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="back-btn" onclick="window.history.back()">← Back</button>
+        <div class="logo">WALLET</div>
+        <div style="width: 60px;"></div>
+    </div>
+    
+    <div class="container">
+        <div class="balance-card">
+            <div class="balance-label">Total Balance</div>
+            <div class="balance-amount">₦45,250</div>
+            <div class="balance-sub">
+                <div>Available: ₦42,800</div>
+                <div>In Escrow: ₦2,450</div>
+            </div>
+        </div>
+        
+        <div class="coins-balance">
+            <div class="coins-info">
+                <div class="coins-icon">🪙</div>
+                <div>
+                    <div style="color: rgba(255, 255, 255, 0.9); font-size: 0.9rem;">Scratch Coins</div>
+                    <div class="coins-amount">5,240</div>
+                </div>
+            </div>
+            <button class="convert-btn" onclick="convertCoins()">Convert to Cash</button>
+        </div>
+        
+        <div class="quick-actions">
+            <button class="action-btn deposit-btn" onclick="openDeposit()">
+                <div class="action-icon">💳</div>
+                <div class="action-label">Deposit</div>
+            </button>
+            <button class="action-btn withdraw-btn" onclick="openWithdrawal()">
+                <div class="action-icon">🏦</div>
+                <div class="action-label">Withdraw</div>
+            </button>
+            <button class="action-btn" onclick="window.location.href='store.html'">
+                <div class="action-icon">🛒</div>
+                <div class="action-label">Buy Coins</div>
+            </button>
+            <button class="action-btn" onclick="showTransactions()">
+                <div class="action-icon">📊</div>
+                <div class="action-label">Transactions</div>
+            </button>
+        </div>
+        
+        <h2 class="section-title">
+            Recent Transactions
+            <a href="#" class="see-all" onclick="showAllTransactions()">See All</a>
+        </h2>
+        
+        <div class="transactions-list">
+            <div class="transaction-item income">
+                <div class="transaction-info">
+                    <div class="transaction-icon">💰</div>
+                    <div class="transaction-details">
+                        <h4>Task Completion</h4>
+                        <p>Logo Design • Today</p>
+                    </div>
+                </div>
+                <div class="transaction-amount">+₦22,500</div>
+            </div>
+            
+            <div class="transaction-item expense">
+                <div class="transaction-info">
+                    <div class="transaction-icon">🎬</div>
+                    <div class="transaction-details">
+                        <h4>Movie Purchase</h4>
+                        <p>Jagun Jagun • Yesterday</p>
+                    </div>
+                </div>
+                <div class="transaction-amount">-₦500</div>
+            </div>
+            
+            <div class="transaction-item income">
+                <div class="transaction-info">
+                    <div class="transaction-icon">📱</div>
+                    <div class="transaction-details">
+                        <h4>Offerwall Reward</h4>
+                        <p>Survey Completion • 2 days ago</p>
+                    </div>
+                </div>
+                <div class="transaction-amount">+₦150</div>
+            </div>
+            
+            <div class="transaction-item income">
+                <div class="transaction-info">
+                    <div class="transaction-icon">🪙</div>
+                    <div class="transaction-details">
+                        <h4>Coin Tips</h4>
+                        <p>From followers • 3 days ago</p>
+                    </div>
+                </div>
+                <div class="transaction-amount">+₦2,450</div>
+            </div>
+            
+            <div class="transaction-item expense">
+                <div class="transaction-info">
+                    <div class="transaction-icon">⚡</div>
+                    <div class="transaction-details">
+                        <h4>Task Boost</h4>
+                        <p>Urgent hiring • 4 days ago</p>
+                    </div>
+                </div>
+                <div class="transaction-amount">-₦2,000</div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" style="margin-top: 40px;">
+            Pending Withdrawals
+        </h2>
+        
+        <div class="transactions-list">
+            <div class="transaction-item">
+                <div class="transaction-info">
+                    <div class="transaction-icon">⏳</div>
+                    <div class="transaction-details">
+                        <h4>Withdrawal Processing</h4>
+                        <p>To GTBank • ₦15,000</p>
+                    </div>
+                </div>
+                <div style="color: var(--gold); font-weight: 600;">Processing</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Withdrawal Modal -->
+    <div class="withdrawal-modal" id="withdrawalModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeWithdrawal()">×</button>
+            <h2 class="modal-title">Withdraw Funds</h2>
+            
+            <div class="form-group">
+                <label>Select Bank</label>
+                <div class="bank-select">
+                    <div class="bank-option active" onclick="selectBank('gtb')">
+                        <div class="bank-icon">🏦</div>
+                        <div class="bank-name">GTBank</div>
+                    </div>
+                    <div class="bank-option" onclick="selectBank('zenith')">
+                        <div class="bank-icon">🏦</div>
+                        <div class="bank-name">Zenith</div>
+                    </div>
+                    <div class="bank-option" onclick="selectBank('uba')">
+                        <div class="bank-icon">🏦</div>
+                        <div class="bank-name">UBA</div>
+                    </div>
+                    <div class="bank-option" onclick="selectBank('firstbank')">
+                        <div class="bank-icon">🏦</div>
+                        <div class="bank-name">FirstBank</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="accountNumber">Account Number</label>
+                <input type="text" id="accountNumber" class="form-control" placeholder="Enter 10-digit account number">
+            </div>
+            
+            <div class="form-group">
+                <label for="accountName">Account Name</label>
+                <input type="text" id="accountName" class="form-control" placeholder="Account name" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label for="withdrawAmount">Amount (₦)</label>
+                <input type="number" id="withdrawAmount" class="form-control" placeholder="Enter amount" min="1000" max="45000">
+                <div style="color: #888; font-size: 0.9rem; margin-top: 5px;">Min: ₦1,000 • Max: ₦45,000</div>
+            </div>
+            
+            <div class="withdrawal-summary">
+                <div class="summary-item">
+                    <div class="summary-label">Withdrawal Amount</div>
+                    <div class="summary-value" id="summaryAmount">₦0</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Processing Fee (1.5%)</div>
+                    <div class="summary-value" id="summaryFee">₦0</div>
+                </div>
+                <div class="summary-item total">
+                    <div class="summary-label">You Receive</div>
+                    <div class="summary-value" id="summaryReceive">₦0</div>
+                </div>
+            </div>
+            
+            <button class="submit-btn" onclick="submitWithdrawal()">
+                Withdraw Funds
+            </button>
+        </div>
+    </div>
+    
+    <!-- Deposit Modal -->
+    <div class="withdrawal-modal" id="depositModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeDeposit()">×</button>
+            <h2 class="modal-title">Deposit Funds</h2>
+            
+            <div class="form-group">
+                <label for="depositAmount">Amount (₦)</label>
+                <input type="number" id="depositAmount" class="form-control" placeholder="Enter amount" min="100" max="500000">
+            </div>
+            
+            <div class="deposit-options">
+                <div class="deposit-option" onclick="selectDepositMethod('card')">
+                    <div class="deposit-icon">💳</div>
+                    <div class="deposit-name">Card Payment</div>
+                    <div class="deposit-desc">Visa, Mastercard, Verve</div>
+                </div>
+                <div class="deposit-option" onclick="selectDepositMethod('transfer')">
+                    <div class="deposit-icon">🏦</div>
+                    <div class="deposit-name">Bank Transfer</div>
+                    <div class="deposit-desc">Direct bank transfer</div>
+                </div>
+                <div class="deposit-option" onclick="selectDepositMethod('ussd')">
+                    <div class="deposit-icon">📱</div>
+                    <div class="deposit-name">USSD</div>
+                    <div class="deposit-desc">*966# for all banks</div>
+                </div>
+            </div>
+            
+            <div class="withdrawal-summary">
+                <div class="summary-item">
+                    <div class="summary-label">Deposit Amount</div>
+                    <div class="summary-value" id="depositSummary">₦0</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Processing Fee</div>
+                    <div class="summary-value">₦0</div>
+                </div>
+                <div class="summary-item total">
+                    <div class="summary-label">Total to Pay</div>
+                    <div class="summary-value" id="depositTotal">₦0</div>
+                </div>
+            </div>
+            
+            <button class="submit-btn" onclick="processDeposit()">
+                Proceed to Payment
+            </button>
+        </div>
+    </div>
+    
+    <div class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Home</div>
+        </a>
+        <a href="feed.html" class="nav-item">
+            <div class="nav-icon">🎥</div>
+            <div class="nav-label">Feed</div>
+        </a>
+        <a href="tasks.html" class="nav-item">
+            <div class="nav-icon">💼</div>
+            <div class="nav-label">Tasks</div>
+        </a>
+        <a href="wallet.html" class="nav-item active">
+            <div class="nav-icon">💰</div>
+            <div class="nav-label">Wallet</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon">👤</div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+    
+    <script>
+        function openWithdrawal() {
+            document.getElementById('withdrawalModal').classList.add('active');
+        }
+        
+        function closeWithdrawal() {
+            document.getElementById('withdrawalModal').classList.remove('active');
+        }
+        
+        function openDeposit() {
+            document.getElementById('depositModal').classList.add('active');
+        }
+        
+        function closeDeposit() {
+            document.getElementById('depositModal').classList.remove('active');
+        }
+        
+        function selectBank(bank) {
+            document.querySelectorAll('.bank-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.closest('.bank-option').classList.add('active');
+            
+            // Simulate fetching account name
+            document.getElementById('accountName').value = 'John Doe';
+        }
+        
+        function selectDepositMethod(method) {
+            document.querySelectorAll('.deposit-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.closest('.deposit-option').classList.add('active');
+        }
+        
+        function updateWithdrawalSummary() {
+            const amount = parseInt(document.getElementById('withdrawAmount').value) || 0;
+            const fee = Math.floor(amount * 0.015);
+            const receive = amount - fee;
+            
+            document.getElementById('summaryAmount').textContent = '₦' + amount.toLocaleString();
+            document.getElementById('summaryFee').textContent = '₦' + fee.toLocaleString();
+            document.getElementById('summaryReceive').textContent = '₦' + receive.toLocaleString();
+        }
+        
+        function updateDepositSummary() {
+            const amount = parseInt(document.getElementById('depositAmount').value) || 0;
+            
+            document.getElementById('depositSummary').textContent = '₦' + amount.toLocaleString();
+            document.getElementById('depositTotal').textContent = '₦' + amount.toLocaleString();
+        }
+        
+        function submitWithdrawal() {
+            const amount = parseInt(document.getElementById('withdrawAmount').value) || 0;
+            const account = document.getElementById('accountNumber').value;
+            
+            if (amount < 1000) {
+                alert('Minimum withdrawal is ₦1,000');
+                return;
+            }
+            
+            if (!account || account.length !== 10) {
+                alert('Please enter a valid 10-digit account number');
+                return;
+            }
+            
+            if (confirm(`Withdraw ₦${amount.toLocaleString()} to account ending with ${account.slice(-4)}?`)) {
+                alert('Withdrawal request submitted! Funds will arrive within 24 hours.');
+                closeWithdrawal();
+            }
+        }
+        
+        function processDeposit() {
+            const amount = parseInt(document.getElementById('depositAmount').value) || 0;
+            
+            if (amount < 100) {
+                alert('Minimum deposit is ₦100');
+                return;
+            }
+            
+            alert('Redirecting to Paystack payment gateway...');
+            closeDeposit();
+        }
+        
+        function convertCoins() {
+            alert('Converting 5,240 coins to ₦5,240...');
+        }
+        
+        function showTransactions() {
+            alert('Showing all transactions...');
+        }
+        
+        function showAllTransactions() {
+            event.preventDefault();
+            alert('Loading complete transaction history...');
+        }
+        
+        // Add event listeners for real-time updates
+        document.getElementById('withdrawAmount').addEventListener('input', updateWithdrawalSummary);
+        document.getElementById('depositAmount').addEventListener('input', updateDepositSummary);
+        
+        // Initialize
+        updateWithdrawalSummary();
+        updateDepositSummary();
+    </script>
+</body>
+</html>

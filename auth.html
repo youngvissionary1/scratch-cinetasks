@@ -1,0 +1,380 @@
+<!-- auth.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCRATCH - Sign Up / Login</title>
+    <style>
+        :root {
+            --gold: #FFD700;
+            --red: #FF4500;
+            --yellow: #FFD700;
+            --blue: #00CED1;
+            --black: #0a0a0a;
+            --green: #32CD32;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--black) 0%, #1a1a1a 100%);
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .auth-container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--gold), var(--red), var(--blue), var(--green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 30px;
+        }
+        
+        .auth-switch {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .switch-btn {
+            padding: 12px 30px;
+            background: transparent;
+            color: #ccc;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        .switch-btn.active {
+            background: linear-gradient(45deg, var(--gold), var(--red));
+            color: white;
+        }
+        
+        .auth-form {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
+        }
+        
+        .form-control::placeholder {
+            color: #888;
+        }
+        
+        .select-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .select-group select {
+            flex: 1;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--gold), var(--red));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(45deg, #0088cc, #00aced);
+            margin-top: 10px;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: #666;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .divider span {
+            padding: 0 15px;
+        }
+        
+        .artist-option {
+            background: rgba(0, 206, 209, 0.1);
+            border: 1px solid rgba(0, 206, 209, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .artist-option label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--blue);
+            cursor: pointer;
+        }
+        
+        .artist-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--blue);
+        }
+        
+        .benefits {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(50, 205, 50, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(50, 205, 50, 0.3);
+        }
+        
+        .benefits h4 {
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+        
+        .benefits ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .benefits li {
+            margin-bottom: 5px;
+            color: #ccc;
+            position: relative;
+        }
+        
+        .benefits li:before {
+            content: '✓';
+            color: var(--green);
+            position: absolute;
+            left: -20px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+        }
+        
+        .login-link a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="logo">SCRATCH</div>
+        
+        <div class="auth-switch">
+            <button class="switch-btn active" onclick="switchAuth('login')">Login</button>
+            <button class="switch-btn" onclick="switchAuth('signup')">Sign Up</button>
+        </div>
+        
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form active">
+            <div class="form-group">
+                <label for="loginEmail">Email or Username</label>
+                <input type="text" id="loginEmail" class="form-control" placeholder="Enter your email or username">
+            </div>
+            
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password">
+            </div>
+            
+            <button type="submit" class="btn">Login</button>
+            
+            <div class="divider">
+                <span>Or continue with</span>
+            </div>
+            
+            <button type="button" class="btn btn-telegram" onclick="telegramLogin()">
+                Login with Telegram
+            </button>
+            
+            <div class="login-link">
+                <p>Don't have an account? <a href="#" onclick="switchAuth('signup'); return false;">Sign up</a></p>
+            </div>
+        </form>
+        
+        <!-- Signup Form -->
+        <form id="signupForm" class="auth-form">
+            <div class="form-group">
+                <label for="signupEmail">Email Address</label>
+                <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+                <label for="signupUsername">Username</label>
+                <input type="text" id="signupUsername" class="form-control" placeholder="Choose a username">
+            </div>
+            
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" class="form-control" placeholder="Create a strong password">
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password">
+            </div>
+            
+            <div class="form-group select-group">
+                <div style="flex: 1">
+                    <label for="countryCode">Country Code</label>
+                    <select id="countryCode" class="form-control">
+                        <option value="+234">+234 (NG)</option>
+                        <option value="+1">+1 (US)</option>
+                        <option value="+44">+44 (UK)</option>
+                    </select>
+                </div>
+                <div style="flex: 2">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="Phone number">
+                </div>
+            </div>
+            
+            <div class="artist-option">
+                <label>
+                    <input type="checkbox" id="isArtist">
+                    I am an artist/musician (Get 7 days free Pro Gold 4K)
+                </label>
+            </div>
+            
+            <div class="benefits">
+                <h4>Artist Benefits:</h4>
+                <ul>
+                    <li>7 days FREE Pro Gold 4K trial</li>
+                    <li>Permanent Artist ID profile</li>
+                    <li>Earn from streams and tips</li>
+                    <li>Unlimited uploads during trial</li>
+                </ul>
+            </div>
+            
+            <button type="submit" class="btn">Create Account</button>
+            
+            <div class="login-link">
+                <p>Already have an account? <a href="#" onclick="switchAuth('login'); return false;">Login</a></p>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        function switchAuth(formType) {
+            // Update switch buttons
+            document.querySelectorAll('.switch-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show selected form
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById(formType + 'Form').classList.add('active');
+        }
+        
+        function telegramLogin() {
+            // Simulate Telegram login
+            alert('Redirecting to Telegram authentication...');
+            // In real implementation, this would use Telegram Web App SDK
+            setTimeout(() => {
+                localStorage.setItem('scratch_token', 'telegram_auth_token');
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+        
+        // Handle form submissions
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            localStorage.setItem('scratch_token', 'user_token');
+            window.location.href = 'dashboard.html';
+        });
+        
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            localStorage.setItem('scratch_token', 'user_token');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
